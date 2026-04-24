@@ -1,0 +1,45 @@
+{% extends 'seller-header.html' %}
+{% load static %}
+{% block content %}
+<!-- /*
+* Bootstrap 5
+* Template Name: Furni
+* Template Author: Untree.co
+* Template URI: https://untree.co/
+* License: https://creativecommons.org/licenses/by/3.0/
+*/ -->
+<!doctype html>
+<html lang="en">
+<head>
+	</head>
+
+	<body>
+
+		<div class="untree_co-section product-section before-footer-section">
+		    <div class="container">
+		      	<div class="row">
+                   
+					<div class="col-12 col-md-5 col-lg-5 mb-5">
+						<a class="product-item" href="{% url 'seller-product-details' pk=product.pk %}">
+							<img src="{{product.product_image.url}}" style="width: 250px;height: 250px;" class="img-fluid product-thumbnail">
+							<h3 class="product-title">{{product.product_name}}</h3>
+							<strong class="product-price">Rs. {{product.product_price}}</strong>
+                            <h3 class="product-title">Details : {{product.product_desc}}</h3>
+                            <h3 class="product-title">Category : {{product.product_category}}</h3>
+							<span class="icon-cross">
+								<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+							</span>
+						</a>
+                        <a href="{% url 'seller-product-edit' pk=product.pk %}"><input type="button" value="EDIT" class="btn btn-primary"></a>
+                        <a href="{% url 'seller-product-delete' pk=product.pk %}"><input type="button" value="DELETE" class="btn btn-danger"></a>
+					</div> 
+					
+                    
+		      	</div>
+		    </div>
+		</div>
+
+	</body>
+
+</html>
+{% endblock %}

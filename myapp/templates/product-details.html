@@ -1,0 +1,57 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!-- /*
+* Bootstrap 5
+* Template Name: Furni
+* Template Author: Untree.co
+* Template URI: https://untree.co/
+* License: https://creativecommons.org/licenses/by/3.0/
+*/ -->
+<!doctype html>
+<html lang="en">
+<head>
+	</head>
+
+	<body>
+
+		<div class="untree_co-section product-section before-footer-section">
+		    <div class="container">
+		      	<div class="row">
+                   
+					<div class="col-12 col-md-5 col-lg-5 mb-5">
+						<a class="product-item" href="{% url 'product-details' pk=product.pk %}">
+							<img src="{{product.product_image.url}}" style="width: 250px;height: 250px;" class="img-fluid product-thumbnail">
+							<h3 class="product-title">{{product.product_name}}</h3>
+							<strong class="product-price">Rs. {{product.product_price}}</strong>
+                            <h3 class="product-title">Details : {{product.product_desc}}</h3>
+                            <h3 class="product-title">Category : {{product.product_category}}</h3>
+							<span class="icon-cross">
+								<img src="{% static 'images/cross.svg' %}" class="img-fluid">
+							</span>
+						</a>
+                        {% if request.session.email %}
+                            {% if cart_flag == False %}
+								<a href="{% url 'add-to-cart' pk=product.pk %}"><input type="button" value="Add To Cart" class="btn btn-primary"></a>
+							{% else %}
+								<a href="{% url 'remove-from-cart' pk=product.pk %}"><input type="button" value="Remove From Cart" class="btn btn-danger"></a>
+							{% endif %}
+							{% if wishlist_flag == False %}
+								<a href="{% url 'add-to-wishlist' pk=product.pk %}"><input type="button" value="Add To Wishlist" class="btn btn-primary"></a>
+							{% else %}
+								<a href="{% url 'remove-from-wishlist' pk=product.pk %}"><input type="button" value="Remove From Wishlist" class="btn btn-danger"></a>
+							{% endif %}
+                        {% else %}
+                            <a href="{% url 'login' %}"><input type="button" value="Login" class="btn btn-primary"></a>
+                        {% endif %}
+					</div> 
+					
+                    
+		      	</div>
+		    </div>
+		</div>
+
+	</body>
+
+</html>
+{% endblock %}
